@@ -3,130 +3,210 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091426">
 <title>KIỆT HUNTER</title>
 <style>
+:root{--bg:#091426;--panel:#13243b;--panel2:#1b304c;--blue:#38bdf8;--text:#f2f7ff;--muted:#91a6c1;--line:#29415f}
 *{box-sizing:border-box}
-body{margin:0;background:#07110d;color:#eaffef;font-family:Arial,sans-serif}
-header{padding:25px 18px;background:linear-gradient(130deg,#063d25,#07110d);border-bottom:1px solid #1b7548}
-h1{margin:0;color:#54ff91;font-size:27px;letter-spacing:2px}
-header p{color:#a9cbb5;margin-bottom:0}
-nav{display:flex;overflow:auto;gap:8px;padding:12px;background:#0b1b13;position:sticky;top:0}
-nav button{white-space:nowrap;background:#173525;color:white;border:1px solid #286b43;padding:11px 14px;border-radius:9px}
-nav button.active{background:#25c66b;color:#04150b;font-weight:bold}
-main{padding:16px;max-width:700px;margin:auto}
-.panel{background:#10251a;border:1px solid #24583a;border-radius:14px;padding:17px;margin-bottom:14px}
-h2{color:#5aff96;margin-top:0}
-h3{margin-bottom:7px;color:#b8ffd0}
-p{line-height:1.5;color:#c4d9ca}
-.big{font-size:25px;color:#5aff96;font-weight:bold}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #39734e;background:#07150d;color:white;margin:8px 0}
-.action{display:inline-block;background:#1ec76b;color:#03150a;text-decoration:none;padding:12px 15px;border:0;border-radius:9px;font-weight:bold;margin:5px 3px 5px 0}
-.secondary{background:#214b32;color:white}
-.small{font-size:12px;color:#92b29c}
-.tab{display:none}
-.tab.show{display:block}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:23px 17px 17px;background:linear-gradient(135deg,#102e50,#10192d)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#38bdf8,#2563eb);display:grid;place-items:center;font-size:25px}
+h1{font-size:23px;margin:0;letter-spacing:1px}
+.subtitle{font-size:11px;color:#a9c5e4;margin-top:5px;letter-spacing:1px}
+.header-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:19px}
+.pill{font-size:11px;background:#172e49;padding:8px 11px;border-radius:20px;color:#b9d7f4}
+main{max-width:850px;margin:auto;padding:15px}
+.status{padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:13px;font-size:12px;color:#b9cce2;margin-bottom:15px}
+.status b{color:#55d69e}
+.actions{display:flex;gap:9px;margin-bottom:17px}
+.action{border:0;border-radius:10px;padding:11px 14px;background:#1b3d60;color:white;font-weight:bold}
+.action.primary{background:#087dbb}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:#b6c8dc;border-radius:12px;padding:13px 5px;font-weight:bold}
+.tab.active{background:#125b8b;border-color:#38bdf8;color:white}
+.search{width:100%;padding:14px;background:#13243b;border:1px solid var(--line);border-radius:12px;color:white;font-size:14px;outline:none}
+.search:focus{border-color:var(--blue)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:21px 0 13px}
+.section-title h2{font-size:17px;margin:0}
+.count{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{position:relative;min-width:0;background:linear-gradient(145deg,#192e49,#122239);border:1px solid var(--line);border-radius:14px;padding:13px;min-height:145px}
+.card-top{display:flex;align-items:center;gap:11px}
+.picture{width:61px;height:61px;flex-shrink:0;border-radius:12px;background:#263e5d;display:grid;place-items:center;overflow:hidden;font-size:29px}
+.picture img{width:100%;height:100%;object-fit:contain;padding:4px}
+.name{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.type{font-size:10px;color:#9cb2ce;margin-top:6px}
+.details{font-size:11px;color:#a9bdd4;margin-top:12px;overflow-wrap:anywhere;line-height:1.6}
+.fav{position:absolute;right:9px;top:8px;border:0;background:transparent;color:#8fa6c2;font-size:19px}
+.fav.on{color:#ffcf5b}
+.empty{padding:28px 15px;text-align:center;background:var(--panel);border:1px dashed #395473;border-radius:13px;color:var(--muted);font-size:13px;grid-column:1/-1}
+footer{text-align:center;padding:30px 12px;color:#637b99;font-size:11px}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-<h1>💀KIỆT HUNTER</h1>
-<p>Trợ lý săn vật phẩm Play Together</p>
+ <div class="brand">
+  <div class="logo">⚡</div>
+  <div>
+   <h1>KIỆT HUNTER</h1>
+   <div class="subtitle">PLAY TOGETHER • HUNTER SYSTEM</div>
+  </div>
+ </div>
+ <div class="header-bottom">
+  <span class="pill">🌐 GAME DATA CENTER</span>
+  <span class="pill">V2.0</span>
+ </div>
 </header>
-<nav>
-<button class="active" onclick="showTab('home',this)">Trang chủ</button>
-<button onclick="showTab('seed',this)">Seed Shop</button>
-<button onclick="showTab('weather',this)">Thời tiết</button>
-<button onclick="showTab('tools',this)">Công cụ</button>
-<button onclick="showTab('codes',this)">Giftcode</button>
-<button onclick="showTab('notes',this)">Ghi chú</button>
-</nav>
+
 <main>
-<section id="home" class="tab show">
-<div class="panel">
-<h2>Xin chào Hunter!</h2>
-<div class="big">KIỆT HUNTER</div>
-<p>Trung tâm hỗ trợ săn đồ và theo dõi Play Together.</p>
-<p>Phiên bản: 1.0</p>
-</div>
-<div class="panel">
-<h3>🎯 Truy cập nhanh</h3>
-<a class="action" href="https://playtogether.haegin.kr/" target="_blank">Play Together</a>
-<a class="action secondary" href="https://www.google.com/search?q=Play+Together+seed+shop" target="_blank">Tìm Seed Shop</a>
-</div>
-<div class="panel">
-<h3>📡 Trạng thái dữ liệu</h3>
-<p>Chưa kết nối API chính thức. Các mục bên dưới là công cụ và liên kết tham khảo, không phải dữ liệu game trực tiếp.</p>
-</div>
-</section>
+ <div class="status" id="status">🟡 Đang kết nối máy chủ...</div>
+ <div class="actions">
+  <button class="action primary" onclick="loadData()">↻ Cập nhật</button>
+  <button class="action" onclick="showFavorites()">★ Yêu thích</button>
+ </div>
 
-<section id="seed" class="tab">
-<div class="panel">
-<h2>🌱 Seed Shop</h2>
-<p>Theo dõi cửa hàng hạt giống bằng nguồn tham khảo bên ngoài.</p>
-<a class="action" href="https://www.google.com/search?q=Play+Together+seed+shop+stock" target="_blank">Tra cứu Seed Shop</a>
-<a class="action secondary" href="https://www.google.com/search?q=Play+Together+seed+shop+timer" target="_blank">Tìm giờ làm mới</a>
-<p class="small">Ứng dụng chưa tự đọc tồn kho trong game.</p>
-</div>
-</section>
+ <div class="tabs">
+  <button class="tab active" onclick="switchTab('seeds',this)">🌱 SEED</button>
+  <button class="tab" onclick="switchTab('tools',this)">🛠 TOOL</button>
+  <button class="tab" onclick="switchTab('weather',this)">🌦 WEATHER</button>
+ </div>
 
-<section id="weather" class="tab">
-<div class="panel">
-<h2>🌦️ Thời tiết</h2>
-<p>Xem thông tin và hướng dẫn thời tiết Play Together từ nguồn cộng đồng.</p>
-<a class="action" href="https://www.google.com/search?q=Play+Together+weather+forecast" target="_blank">Tra cứu thời tiết game</a>
-<p class="small">Chưa có kết nối dữ liệu thời tiết trực tiếp.</p>
-</div>
-</section>
+ <input class="search" id="search" placeholder="🔍 Tìm hạt giống, dụng cụ, thời tiết..." oninput="render()">
 
-<section id="tools" class="tab">
-<div class="panel">
-<h2>🧰 Công cụ tính toán</h2>
-<label>Giá mỗi món (xu)</label>
-<input id="price" type="number" placeholder="Nhập giá">
-<label>Số lượng</label>
-<input id="quantity" type="number" placeholder="Nhập số lượng">
-<button class="action" onclick="calculate()">Tính tổng</button>
-<div class="big" id="total">0 xu</div>
-</div>
-</section>
-
-<section id="codes" class="tab">
-<div class="panel">
-<h2>🎁 Giftcode</h2>
-<p>Tìm mã quà tặng Play Together mới nhất.</p>
-<a class="action" href="https://www.google.com/search?q=Play+Together+gift+codes+new" target="_blank">Tìm Giftcode</a>
-<p class="small">Mã cần được kiểm tra hạn sử dụng trước khi nhập.</p>
-</div>
-</section>
-
-<section id="notes" class="tab">
-<div class="panel">
-<h2>📝 Ghi chú cá nhân</h2>
-<textarea id="note" rows="6" style="width:100%;background:#07150d;color:white;border:1px solid #39734e;border-radius:9px;padding:12px" placeholder="Ghi chú vật phẩm cần săn..."></textarea>
-<button class="action" onclick="saveNote()">Lưu ghi chú</button>
-<p id="saved" class="small"></p>
-</div>
-</section>
+ <div class="section-title">
+  <h2 id="heading">🌱 Hạt giống</h2>
+  <span class="count" id="count">0 mục</span>
+ </div>
+ <div class="grid" id="grid"></div>
 </main>
+
+<footer>
+ KIỆT HUNTER © 2026<br>
+ Dữ liệu hiển thị theo nội dung máy chủ API.
+</footer>
+
 <script>
-function showTab(id,btn){
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('show'));
-document.getElementById(id).classList.add('show');
-document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-btn.classList.add('active');
+const API="https://kiet-hunter-api.tkiet9360.workers.dev";
+const icons={
+ seeds:"🌱",tools:"🛠️",weather:"🌦️"
+};
+const pictures={
+ "Bean Plant":"https://ptgvn.net/images/app/farm/seed/bag/014_seed_beanplant.png",
+ "Sugar Apple":"https://ptgvn.net/images/app/farm/seed/bag/016_seed_sugarapple.png",
+ "Coconut":"https://ptgvn.net/images/app/farm/seed/bag/012_seed_coconut.png",
+ "Grape":"https://ptgvn.net/images/app/farm/seed/bag/009_seed_grape.png",
+ "Corn":"https://ptgvn.net/images/app/farm/seed/bag/005_seed_corn.png",
+ "Carrot":"https://ptgvn.net/images/app/farm/seed/bag/001_seed_carrot.png",
+ "Snow":"https://ptgvn.net/assets/img/weather/snowy.png",
+ "Thunderstorm":"https://ptgvn.net/assets/img/weather/thunderstorms.png",
+ "Fog":"https://ptgvn.net/assets/img/weather/foggy.png"
+};
+const data={seeds:[],tools:[],weather:[]};
+let current="seeds";
+let favorites=JSON.parse(localStorage.getItem("kh_favorites")||"[]");
+let favoriteMode=false;
+
+function getName(item){
+ return item.name||item.title||item.id||"Chưa có tên";
 }
-function calculate(){
-let p=Number(document.getElementById('price').value)||0;
-let q=Number(document.getElementById('quantity').value)||0;
-document.getElementById('total').textContent=(p*q).toLocaleString('vi-VN')+' xu';
+function getImage(item){
+ return item.image||item.icon||item.imageUrl||pictures[getName(item)]||"";
 }
-function saveNote(){
-let value=document.getElementById('note').value;
-localStorage.setItem('kietHunterNote',value);
-document.getElementById('saved').textContent='Đã lưu ghi chú trên thiết bị này!';
+function switchTab(tab,button){
+ current=tab;favoriteMode=false;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ document.getElementById("heading").textContent=
+ tab==="seeds"?"🌱 Hạt giống":tab==="tools"?"🛠 Dụng cụ":"🌦 Thời tiết";
+ render();
 }
-document.getElementById('note').value=localStorage.getItem('kietHunterNote')||'';
+function showFavorites(){
+ favoriteMode=true;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.getElementById("heading").textContent="★ Danh sách yêu thích";
+ render();
+}
+function toggleFavorite(name){
+ favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
+ localStorage.setItem("kh_favorites",JSON.stringify(favorites));
+ render();
+}
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ let list=favoriteMode?Object.values(data).flat().filter(x=>favorites.includes(getName(x))):data[current];
+ list=list.filter(x=>JSON.stringify(x).toLowerCase().includes(query));
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+ document.getElementById("count").textContent=list.length+" mục";
+ if(!list.length){
+  grid.innerHTML='<div class="empty">📦 Chưa có dữ liệu ở mục này.<br><br>Khi API được nạp dữ liệu, danh sách sẽ xuất hiện tại đây.</div>';
+  return;
+ }
+ list.forEach(item=>{
+  const name=getName(item);
+  const img=getImage(item);
+  const card=document.createElement("article");
+  card.className="card";
+  const top=document.createElement("div");
+  top.className="card-top";
+  const picture=document.createElement("div");
+  picture.className="picture";
+  picture.textContent=icons[current]||"📦";
+  if(img){
+   const image=document.createElement("img");
+   image.src=img;
+   image.alt=name;
+   image.onerror=()=>{image.remove();picture.textContent=icons[current]||"📦"};
+   picture.textContent="";
+   picture.appendChild(image);
+  }
+  const info=document.createElement("div");
+  const title=document.createElement("div");
+  title.className="name";
+  title.textContent=name;
+  const type=document.createElement("div");
+  type.className="type";
+  type.textContent=item.rarity||item.type||item.category||"Play Together";
+  info.append(title,type);
+  top.append(picture,info);
+  const detail=document.createElement("div");
+  detail.className="details";
+  detail.textContent=Object.entries(item)
+   .filter(([key])=>!["name","title","id","image","icon","imageUrl"].includes(key))
+   .map(([key,value])=>key+": "+(typeof value==="object"?JSON.stringify(value):value))
+   .join(" • ")||"Chưa có thông tin chi tiết";
+  const fav=document.createElement("button");
+  fav.className="fav"+(favorites.includes(name)?" on":"");
+  fav.textContent=favorites.includes(name)?"★":"☆";
+  fav.onclick=()=>toggleFavorite(name);
+  card.append(fav,top,detail);
+  grid.appendChild(card);
+ });
+}
+async function loadData(){
+ const status=document.getElementById("status");
+ status.textContent="🟡 Đang tải dữ liệu từ Cloudflare...";
+ try{
+  const response=await fetch(API+"/api/all",{cache:"no-store"});
+  if(!response.ok)throw new Error("Máy chủ trả về "+response.status);
+  const result=await response.json();
+  for(const key of ["seeds","tools","weather"]){
+   data[key]=Array.isArray(result[key])?result[key]:
+    result[key]&&typeof result[key]==="object"?Object.values(result[key]):[];
+  }
+  const updated=result.updatedAt?new Date(result.updatedAt).toLocaleString("vi-VN"):"Chưa ghi nhận";
+  status.innerHTML="🟢 <b>API đã kết nối</b> • Cập nhật: "+updated;
+  render();
+ }catch(error){
+  status.textContent="🔴 Lỗi kết nối API: "+error.message;
+  render();
+ }
+}
+loadData();
+setInterval(loadData,60000);
 </script>
 </body>
 </html>
